@@ -1,5 +1,9 @@
 # 🗄️ Mini-Redis: High-Performance In-Memory Database
 
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
+[![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 📌 **Overview**  
 Mini-Redis is a C++17 in-memory key-value database inspired by Redis.  
 It supports core commands (SET, GET, DEL, EXISTS, KEYS, PREFIX, RANGE, FLUSHALL), automatic persistence, and efficient data structures like hash tables, tries, and LRU caches — all implemented from scratch.
@@ -20,16 +24,16 @@ It supports core commands (SET, GET, DEL, EXISTS, KEYS, PREFIX, RANGE, FLUSHALL)
 
 ## 📊 Time Complexity
 
-| Command   | Average Case   | Worst Case   |
-|-----------|----------------|--------------|
-| **SET**   | O(1)           | O(n)         |
-| **GET**   | O(1)           | O(n)         |
-| **DEL**   | O(1)           | O(n)         |
-| **EXISTS**| O(1)           | O(n)         |
-| **KEYS**  | O(k)           | O(n)         |
-| **PREFIX**| O(k)           | O(n)         |
-| **RANGE** | O(log n + k)   | O(n)         |
-| **FLUSHALL** | O(n)        | O(n)         |
+| Command     | Average Case   | Worst Case   |
+|-------------|----------------|--------------|
+| **SET**     | O(1)           | O(n)         |
+| **GET**     | O(1)           | O(n)         |
+| **DEL**     | O(1)           | O(n)         |
+| **EXISTS**  | O(1)           | O(n)         |
+| **KEYS**    | O(k)           | O(n)         |
+| **PREFIX**  | O(k)           | O(n)         |
+| **RANGE**   | O(log n + k)   | O(n)         |
+| **FLUSHALL**| O(n)           | O(n)         |
 
 *(n = total keys, k = result size)*
 
@@ -39,17 +43,32 @@ It supports core commands (SET, GET, DEL, EXISTS, KEYS, PREFIX, RANGE, FLUSHALL)
 
 ### Prerequisites
 - **C++17 compiler** (GCC 7+, Clang 5+, or MSVC 2017+)  
-- **Make** (GNU Make)  
+- **Make** (GNU Make or MinGW/MSYS2 on Windows)  
 - OS: Linux, macOS, or Windows  
 
 ### Build & Run
+
+#### Linux / macOS
 ```bash
-git clone https://github.com/yourusername/mini-redis.git
+git clone https://github.com/OmarMashal0/mini-redis.git
 cd mini-redis
 make
-./mini_redis       # Linux/macOS
-mini_redis.exe     # Windows
+./mini_redis
 ```
+
+#### Windows (MinGW / MSYS2)
+```bash
+git clone https://github.com/OmarMashal0/mini-redis.git
+cd mini-redis
+mingw32-make
+mini_redis.exe
+```
+
+#### Windows (MSVC / Visual Studio 2017+)
+1. Open Visual Studio and create a new C++ project.  
+2. Add all `.cpp` and `.h` files from `mini-redis/`.  
+3. Set language standard to **C++17**.  
+4. Build → Run → Output: `mini_redis.exe`.  
 
 ---
 
