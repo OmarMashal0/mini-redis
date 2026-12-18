@@ -39,6 +39,21 @@ It supports core commands (SET, GET, DEL, EXISTS, KEYS, PREFIX, RANGE, FLUSHALL)
 
 ---
 
+## Performance Benchmarks
+
+Single-threaded C++17 release build with GCC 13.3 and `-O3` on Ubuntu under WSL2. Results are medians of seven measured trials after one warm-up.
+
+| Workload | Dataset and query shape | Linear scan | Mini-Redis |
+| --- | --- | ---: | ---: |
+| Hash-table GET | 1,000,000 keys, 1,000,000 shuffled successful lookups per trial | | 1.53M lookups/s |
+| Prefix search | 100,000 keys, 1,000 queries with 100 matches each | 363.57 ms | 16.69 ms (21.78× speedup) |
+| Range query | 100,000 keys, 1,000 queries with 100 matches each | 535.25 ms | 14.48 ms (36.97× speedup) |
+| Append-only log replay | 100,000 initial keys, 20,000 updates, 10,000 deletes | | 283.74 ms, all 90,000 surviving values and 10,000 deletions verified in each trial |
+
+GET measures the in-memory hash table directly. End-to-end CLI, cache, and persistence costs are outside that measurement. The index timings include materializing the matching keys. Recovery measures replay and index rebuild after `SIGKILL` following completed writes. Power-loss durability was outside the test.
+
+[Detailed report and reproduction instructions](BENCHMARK_REPORT.md) · [Raw measurements](benchmark_results.csv) · [Benchmark scripts](benchmarks/)
+
 ## 🛠️ Installation
 
 ### Prerequisites
